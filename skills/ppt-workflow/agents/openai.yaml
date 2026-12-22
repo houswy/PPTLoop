@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPTLoop · PPT 制作与复用"
+  short_description: "按本次受众与目标调研案例、编写逐页图文大纲、试排和复核演示文稿"
+  default_prompt: "用 $ppt-workflow 根据这些材料做可编辑PPT，按本次用途选择设计，先审逐页图文大纲，再完成制稿和放映检查。"
