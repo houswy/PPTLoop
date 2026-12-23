@@ -11,9 +11,11 @@ permissions:
 
 jobs:
   checker:
-    runs-on: ubuntu-latest
+    # setup-python has 3.9 builds for Ubuntu 24.04, but none for 26.04.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 8
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.9', '3.12', '3.14']
     steps:
