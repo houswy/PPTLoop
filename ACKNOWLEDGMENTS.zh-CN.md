@@ -60,6 +60,10 @@
 | [Python](https://www.python.org/) · [pypdf](https://pypdf.readthedocs.io/) · [WPS Office](https://www.wps.com/) | 基础检查依赖 Python 标准库。PDF 对照使用 pypdf，可选的 WPS 命令行工具在 macOS 上导出预览。 |
 | [Node.js](https://nodejs.org/) · [Sharp](https://sharp.pixelplumbing.com/) · [Pillow](https://python-pillow.org/) · [Poppler](https://poppler.freedesktop.org/) · [LibreOffice](https://www.libreoffice.org/) · [openpyxl](https://openpyxl.readthedocs.io/) · [lxml](https://lxml.de/) | 在案例与测试阶段分别用于制稿、检查图片、提取原图、核对内嵌工作簿和渲染 PDF。基础检查不需要安装这些工具。 |
 
+## 验证案例的后续交流
+
+感谢 [forsakenhug 的 slide-list-check](https://github.com/forsakenhug/slide-list-check) 和 [PPTAgent #269 下的独立复测](https://github.com/icip-cas/PPTAgent/issues/269#issuecomment-7957437607)。PPTLoop 原有检查器已按演示页序计数。这次交流促使我们补充未列入页序的文件提示、关系校验及相关测试。
+
 ## 图像和许可证
 
 [AssemblyBench 案例](examples/assemblybench/README.zh-CN.md)的论文作者为 Danrui Li、Jiahao Zhang、Bernhard Egger、Moitreya Chatterjee、Suhas Lohit、Tim K. Marks 和 Anoop Cherian。封面由 OpenAI 图像生成工具绘制，用于说明主题。英文计价对比图源自独立试排，价格均为虚构数据。两组预览都来自实际导出的页面。

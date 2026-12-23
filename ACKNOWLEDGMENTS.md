@@ -60,6 +60,10 @@ Thank you to the authors who shared their research, slides, design methods, and 
 | [Python](https://www.python.org/) · [pypdf](https://pypdf.readthedocs.io/) · [WPS Office](https://www.wps.com/) | The checker uses the Python standard library. PDF comparison uses pypdf. The optional WPS command line exports slide previews on macOS. |
 | [Node.js](https://nodejs.org/) · [Sharp](https://sharp.pixelplumbing.com/) · [Pillow](https://python-pillow.org/) · [Poppler](https://poppler.freedesktop.org/) · [LibreOffice](https://www.libreoffice.org/) · [openpyxl](https://openpyxl.readthedocs.io/) · [lxml](https://lxml.de/) | Tools used across examples and tests for authoring, inspecting images, extracting figures, checking embedded workbooks, and rendering PDFs. They are optional for running the core checker. |
 
+## Follow-up on slide-count validation
+
+Thanks to [forsakenhug's slide-list-check](https://github.com/forsakenhug/slide-list-check) and the [independent follow-up on PPTAgent #269](https://github.com/icip-cas/PPTAgent/issues/269#issuecomment-7957437607). PPTLoop already counted the slide list. The discussion informed our additional reporting of unlisted parts, relationship validation and regression cases.
+
 ## Images and license
 
 The [AssemblyBench case](examples/assemblybench/README.md) is based on work by Danrui Li, Jiahao Zhang, Bernhard Egger, Moitreya Chatterjee, Suhas Lohit, Tim K. Marks, and Anoop Cherian. The cover was illustrated with OpenAI image generation. The English print-pricing example uses fictional prices. Both sets of previews are actual slide exports.

@@ -1,6 +1,6 @@
 # PPTLoop
 
-[English](README.md) · **简体中文** · [效果图与案例](examples/assemblybench/README.zh-CN.md) · [检查脚本](skills/ppt-workflow/scripts/check_pptx.py) · [完整致谢](ACKNOWLEDGMENTS.zh-CN.md) · [MIT](LICENSE)
+[English](README.md) · **简体中文** · [效果图与案例](examples/assemblybench/README.zh-CN.md) · [检查脚本](skills/ppt-workflow/scripts/check_pptx.py) · [完整致谢](ACKNOWLEDGMENTS.zh-CN.md) · [参与贡献](CONTRIBUTING.zh-CN.md) · [MIT](LICENSE)
 
 **用 AI 制作、审阅和修改可编辑的 PowerPoint 演示文稿。** 给 Codex 一篇论文、一份报告或一个主题。PPTLoop 会引导它先写逐页图文大纲，试排关键页，再看实际放映效果，修正问题后重新检查。
 
@@ -9,6 +9,8 @@
 | [![AssemblyBench 论文汇报封面，右侧为轴承分解图](docs/images/assemblybench-cover.png)](docs/images/assemblybench-cover.png) | [![用可编辑柱形图比较两种装配方法的终态和仿真成功率](docs/images/assemblybench-chart.png)](docs/images/assemblybench-chart.png) |
 
 *选自 14 页的 [AssemblyBench 论文汇报](examples/assemblybench/README.zh-CN.md)。封面插画由 AI 生成，原稿中的柱形图可以编辑，数据来自[论文表 2](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_AssemblyBench_Physics-Aware_Assembly_of_Complex_Industrial_Objects_CVPR_2026_paper.pdf#page=8)。点击图片可放大。*
+
+**v0.1.0** 支持检查目录往返、备答页入口、图片损坏、真实页数和 PDF 链接位置。可[下载独立技能包](https://github.com/houswy/PPTLoop/releases/tag/v0.1.0)，或查看[完整检查指南](skills/ppt-workflow/references/checks.md)。
 
 ## 快速开始
 
@@ -77,6 +79,25 @@ python3 -B skills/ppt-workflow/scripts/check_pptx.py "revised.pptx" --compare "o
 
 可选的 [WPS 后台预览脚本](skills/ppt-workflow/scripts/render_wps.py) 适用于安装了 `wpscli` 的 macOS 环境。联网调研、图片生成和 PPTX 制作取决于 AI 助手可用的工具。
 
+### 检查互动演示
+
+假设第 2 页是目录，第 3、6、9、13 页是各章首页。第一条命令检查目录能否直达各章，以及能否经链接回到目录。第二条对照 PDF，要求每个内部链接都能按位置配对。
+
+```bash
+python3 -B skills/ppt-workflow/scripts/check_pptx.py deck.pptx --toc 2 --sections 3 6 9 13
+python3 -B skills/ppt-workflow/scripts/check_pptx.py deck.pptx --pdf deck.pdf --strict-pdf-links
+```
+
+| 其他参数 | 用途 |
+|---|---|
+| `--backup-pages 15 16` | 检查能否从正文进入备答页并返回。自链接不计入有效往返。 |
+| `--check-navigation` · `--nav-from 1` | 分别用于检查只跳向自己的页面，以及能否从指定页仅靠链接到达全稿。普通线性放映无需启用。 |
+| `--require-image 8:2` | 第 8 页至少需要两张内嵌图片，可以重复指定其他页。 |
+| `--decode-images` | 使用 Pillow 解码常见位图，包含动画的各帧。 |
+| `--lang en` | 报告切换成英文，不改变检查内容。 |
+
+默认将未匹配的 PDF 热区列为警告。退出码 `0` 表示完成且无问题，`1` 表示有问题或差异，`2` 表示参数、输入或依赖导致检查未完成。
+
 ## 项目文件
 
 - [技能入口](skills/ppt-workflow/SKILL.md)
@@ -84,7 +105,11 @@ python3 -B skills/ppt-workflow/scripts/check_pptx.py "revised.pptx" --compare "o
 - [检查指南及适用范围](skills/ppt-workflow/references/checks.md)
 - [AssemblyBench 案例及原始来源](examples/assemblybench/README.zh-CN.md)
 
-项目介绍与示例提供中英文两个版本。详细流程、技能指令和检查脚本的提示信息目前使用中文。
+[参与贡献](CONTRIBUTING.zh-CN.md)包含反馈模板、测试说明与真实文件的验证方法。
+
+## 上游贡献
+
+[slides_maker 的自链接修复](https://github.com/addsumtech/slides_maker/pull/11)已合并。我们还向 [Paper2Slides 提交了缺图检查](https://github.com/HKUDS/Paper2Slides/pull/49)，向 [PPTAgent 报告了两种页数误计](https://github.com/icip-cas/PPTAgent/issues/269)。后两项进度以原仓库为准。以上项目均能独立使用。
 
 ## 致谢
 

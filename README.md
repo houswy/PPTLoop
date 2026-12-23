@@ -1,6 +1,6 @@
 # PPTLoop
 
-**English** · [简体中文](README.zh-CN.md) · [Slide gallery](examples/assemblybench/README.md) · [PPTX checker](skills/ppt-workflow/scripts/check_pptx.py) · [Credits](ACKNOWLEDGMENTS.md) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Slide gallery](examples/assemblybench/README.md) · [PPTX checker](skills/ppt-workflow/scripts/check_pptx.py) · [Credits](ACKNOWLEDGMENTS.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 **An AI skill for creating, reviewing, and revising editable PowerPoint slides.** Give Codex a paper, report, or brief. PPTLoop guides it through a slide-by-slide outline, a first render, a critique, and a second look at the revised deck.
 
@@ -9,6 +9,8 @@
 | [![AssemblyBench cover with an exploded bearing assembly](docs/images/assemblybench-cover.png)](docs/images/assemblybench-cover.png) | [![PowerPoint chart comparing two assembly methods before and after simulation](docs/images/assemblybench-chart.png)](docs/images/assemblybench-chart.png) |
 
 *Actual slides from a 14-slide [AssemblyBench research talk](examples/assemblybench/README.md). The cover illustration was AI-generated. The editable chart uses the [paper’s Table 2](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_AssemblyBench_Physics-Aware_Assembly_of_Complex_Industrial_Objects_CVPR_2026_paper.pdf#page=8). Click either image to enlarge.*
+
+**v0.1.0** checks navigation paths, damaged images, slide counts and PDF link positions. [Get the skill bundle](https://github.com/houswy/PPTLoop/releases/tag/v0.1.0) or read the [checker guide](skills/ppt-workflow/references/checks.en.md).
 
 ## Get started
 
@@ -61,8 +63,8 @@ Run from the repository root with Python 3.9 or later. The tests and basic check
 git clone https://github.com/houswy/PPTLoop.git
 cd PPTLoop
 python3 -B skills/ppt-workflow/scripts/test_checks.py
-python3 -B skills/ppt-workflow/scripts/check_pptx.py "deck.pptx" --details
-python3 -B skills/ppt-workflow/scripts/check_pptx.py "revised.pptx" --compare "original.pptx"
+python3 -B skills/ppt-workflow/scripts/check_pptx.py "deck.pptx" --details --lang en
+python3 -B skills/ppt-workflow/scripts/check_pptx.py "revised.pptx" --compare "original.pptx" --lang en
 ```
 
 | Option | What it checks |
@@ -77,14 +79,37 @@ The checker reads files locally and prints JSON. An empty `issues` list means th
 
 The optional [WPS preview script](skills/ppt-workflow/scripts/render_wps.py) requires macOS and a WPS installation with `wpscli`. Web research, image generation, and PPTX creation depend on the tools available to the agent.
 
+### Check an interactive deck
+
+For a deck with contents on slide 2 and four section starts, verify that the contents links reach the expected sections and that each has a way back. Add the PDF option to check the locations of the corresponding clickable areas.
+
+```bash
+python3 -B skills/ppt-workflow/scripts/check_pptx.py deck.pptx --lang en --toc 2 --sections 3 6 9 13
+python3 -B skills/ppt-workflow/scripts/check_pptx.py deck.pptx --lang en --pdf deck.pdf --strict-pdf-links
+```
+
+| Other checks | When to use them |
+|---|---|
+| `--backup-pages 15 16` | Verify paths between the main deck and backup slides. Links to the current page cannot supply a path. |
+| `--check-navigation` · `--nav-from 1` | Flag self-only links, or check that every page is reachable from a starting page by links alone. Both are optional. |
+| `--require-image 8:2` | Require at least two embedded pictures on page 8. Repeat for other pages. |
+| `--decode-images` | Use Pillow to decode common raster formats, including individual animation frames. |
+| `--lang en` | Request English output without changing which slides or languages are checked. |
+
+An unmatched PDF link area produces a warning unless strict matching is requested. Exit codes are `0` for a completed check without findings, `1` for findings or differences, and `2` for invalid arguments, input or missing dependencies.
+
 ## Project files
 
-- [Skill instructions](skills/ppt-workflow/SKILL.md)
-- [12-step workflow and review rubric](skills/ppt-workflow/references/PPT制作与复用SOP.md)
-- [Validation guide and limitations](skills/ppt-workflow/references/checks.md)
+- [English skill instructions](skills/ppt-workflow/SKILL.en.md) · [Skill entry point](skills/ppt-workflow/SKILL.md)
+- [12-step workflow and review rubric](skills/ppt-workflow/references/workflow.en.md)
+- [Validation guide and limitations](skills/ppt-workflow/references/checks.en.md)
 - [AssemblyBench example and sources](examples/assemblybench/README.md)
 
-The two READMEs and the example are bilingual. The detailed workflow, skill instructions, and checker messages are currently in Chinese.
+[Contributing](CONTRIBUTING.md) covers report templates, local tests and generated PPTX/PDF fixtures.
+
+## Upstream contributions
+
+The [slides_maker self-link fix](https://github.com/addsumtech/slides_maker/pull/11) was merged. We also submitted a [missing-figure check to Paper2Slides](https://github.com/HKUDS/Paper2Slides/pull/49) and reported [two slide-count edge cases to PPTAgent](https://github.com/icip-cas/PPTAgent/issues/269). Follow the links for current status. These independent projects do not need PPTLoop to run.
 
 ## Acknowledgments
 

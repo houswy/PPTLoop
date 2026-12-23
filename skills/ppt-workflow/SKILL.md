@@ -1,9 +1,11 @@
 ---
 name: ppt-workflow
-description: "按受众和用途从材料制作可编辑PPT、逐页图文大纲，或审阅、改版和翻译演示文稿。适合需调研设计案例、选择素材、逐页审稿、试排和放映检查的任务。支持从零设计、采用指定模板或只沿用制作流程。"
+description: "Create, review, translate or validate editable PowerPoint decks and plan slide-by-slide outlines. 按受众和用途从材料制作可编辑PPT、逐页图文大纲，或审阅、改版和翻译演示文稿。适合需调研设计案例、选择素材、逐页审稿、试排和放映检查的任务。支持从零设计、采用指定模板或只沿用制作流程。"
 ---
 
 # PPTLoop · PPT 制作与复用
+
+For English tasks, follow [the English instructions](SKILL.en.md), [workflow](references/workflow.en.md) and [checks](references/checks.en.md). Use the language requested by the user.
 
 用户只说「按上次流程」时，复用整理材料、设计、试排、审稿和验收的方法。每个新主题从当前目标出发。年报、作品展、课堂与其他场合可以有完全不同的内容顺序、表达密度和视觉形式。
 
@@ -22,6 +24,6 @@ description: "按受众和用途从材料制作可编辑PPT、逐页图文大纲
 
 ## 制作与交付
 
-实际制作可编辑PPTX时配合当前环境的演示文稿技能，遵循本次交付要求。使用[检查说明和脚本](references/checks.md)复核实际输出。数据错误、关键素材缺失、遮挡或重要功能失效须修复并重验，不能用平均分抵消。报告重要假设、影响使用的限制和未实测项，不把草稿自评当成真实观众反馈。
+实际制作可编辑PPTX时配合当前环境的演示文稿技能，遵循本次交付要求。使用[检查说明和脚本](references/checks.md)复核实际输出。需要章节往返时指定目录和章首页，备答页单独检查。对要求放图的重点页指定最少图片数，跨格式时核对 PDF 链接位置及未匹配数量。普通线性演示无需额外导航。数据错误、关键素材缺失、遮挡或重要功能失效须修复并重验，不能用平均分抵消。报告重要假设、影响使用的限制和未实测项，不把草稿自评当成真实观众反馈。
 
 只交付用户要的内容。按指定位置保存，未指定则放当前工作区。研究记录、评审分数、试排与检查日志默认留在工作底稿。跨项目不携带旧稿中的数据、隐含内容、个人信息和链接。
